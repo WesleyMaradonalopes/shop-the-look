@@ -1,18 +1,72 @@
 {
-  "vendor": "CHANGE_ME",
-  "name": "CHANGE_ME",
-  "version": "0.0.0",
-  "title": "CHANGE_ME",
-  "description": "CHANGE_ME",
+  "vendor": "lojahr",
+  "name": "shop-the-look",
+  "version": "1.0.1",
+  "title": "Shop The Look Custom Component",
+  "description": "Componente estilo Intimissimi para marcação de produtos em imagem",
   "builders": {
     "react": "3.x",
     "messages": "1.x",
-    "docs": "0.x"
+    "docs": "0.x",
+    "store": "0.x"
   },
-  "dependencies": {},
+  "peerDependencies": {
+    "vtex.wish-list": "1.x"
+  },
+  "dependencies": {
+    "vtex.store-drawer": "0.x",
+    "vtex.css-handles": "0.x",
+    "vtex.order-manager": "0.x",
+    "vtex.order-details": "1.x",
+    "vtex.order-items": "0.x",
+    "vtex.product-context": "0.x",
+    "vtex.search-page-context": "0.x",
+    "vtex.pages-graphql": "2.x",
+    "vtex.order-placed-graphql": "1.x",
+    "vtex.device-detector": "0.x",
+    "vtex.render-runtime": "8.x",
+    "vtex.slider-layout": "0.x",
+    "vtex.store": "2.x",
+    "vtex.store-graphql": "2.x",
+    "vtex.styleguide": "9.x",
+    "vtex.pixel-manager": "1.x",
+    "vtex.formatted-price": "0.x",
+    "vtex.native-types": "0.x",
+    "vtex.store-components": "3.x",
+    "vtex.product-summary": "2.x",
+    "vtex.slider": "0.x",
+    "vtex.store-icons": "0.x",
+    "vtex.search-graphql": "0.x",
+    "vtex.product-list-context": "0.x",
+    "vtex.store-resources": "0.x",
+    "vtex.product-summary-context": "0.x",
+    "vtex.product-specification-badges": "0.x",
+    "vtex.responsive-values": "0.x",
+    "vtex.structured-data": "0.x",
+    "vtex.on-view": "1.x",
+    "vtex.add-to-cart-button": "0.x",
+    "vtex.flex-layout": "0.x",
+    "vtex.format-currency": "0.x",
+    "vtex.messages": "1.x",
+    "vtex.product-group-context": "0.x",
+    "vtex.responsive-layout": "0.x",
+    "vtex.recommendation-context": "0.x",
+    "vtex.list-context": "0.x",
+    "vtex.session-client": "1.x",
+    "vtex.store-image": "0.x",
+    "vtex.rich-text": "0.x"
+  },
   "registries": [
     "smartcheckout"
   ],
-  "policies": [],
+  "policies": [
+    {
+      "name": "outbound-access",
+      "attrs": {
+        "host": "portal.vtexcommercestable.com.br",
+        "path": "/api/*"
+      }
+    }
+  ],
   "$schema": "https://raw.githubusercontent.com/vtex/node-vtex-api/master/gen/manifest.schema"
 }

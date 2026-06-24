@@ -1,0 +1,6 @@
+{
+  "shop-the-look": {
+    "component": "ShopTheLook",
+    "render": "client"
+  }
+}

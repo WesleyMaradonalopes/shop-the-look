@@ -1,0 +1,411 @@
+/* Localize ou adicione a classe da imagem de fundo no arquivo css */
+.backgroundImage {
+  width: 100%;
+  display: block;
+  /* O object-fit agora é injetado dinamicamente via JS de acordo com a altura informada */
+}
+
+/* Animação do círculo pulsando */
+@keyframes shopTheLookPulse {
+  0% {
+    transform: scale(0.6);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+/* Container do Hotspot */
+.pinContainer {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  transition: z-index 0.2s ease;
+}
+
+/* Círculo que fica piscando em volta do botão */
+.pinPulse {
+  position: absolute;
+  width: 1.8125rem;
+  height: 1.8125rem;
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  border-radius: 100%;
+  animation: shopTheLookPulse 2s infinite ease-out;
+  pointer-events: none;
+  left: 0;
+  top: 0;
+}
+
+/* Botão de Clique Principal */
+.pinButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.8125rem;
+  height: 1.8125rem;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 100%;
+  background-color: transparent;
+  color: #ffffff;
+  cursor: pointer;
+  backdrop-filter: blur(2px);
+  transition: all 0.2s ease-in-out;
+  outline: none;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.3);
+  padding: 0;
+}
+
+.pinButton:hover {
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+/* Modificador interno do botão para a bolinha branca */
+.pinButtonCircle {
+  width: 1rem;
+  height: 1rem;
+  background-color: #ffffff;
+  border-radius: 100%;
+  display: block;
+}
+
+/* Texto de fechar (X) interno do botão */
+.pinButtonCloseText {
+  font-size: 0.625rem;
+  font-weight: 300;
+  width: 1rem;
+  height: 1rem;
+  background: #fff;
+  border-radius: 3.125rem;
+  color: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Container flutuante do Card do Produto *
+.popoverContainer {
+  position: absolute;
+  bottom: 38px;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: fadeIn 0.2s ease-in-out;
+}
+
+* Container flutuante do Card do Produto no Desktop */
+.popoverContainer {
+  position: absolute;
+  bottom: 42px !important; /* Força a renderização acima da bolinha */
+  left: 50%;
+  transform: translateX(-50%);
+  animation: fadeIn 0.2s ease-in-out;
+  z-index: 99;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ==========================================================================
+   CARD DO PRODUTO (QUICK VIEW)
+   ========================================================================== */
+
+.productCardContainer {
+  background-color: #ffffff;
+  padding: 1rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  border-radius: 8px;
+  text-align: left;
+  border: 1px solid #e3e4e6;
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+  width: 320px;
+  box-sizing: border-box;
+}
+
+.productCardCloseBtn {
+  background: transparent;
+  border: none;
+  position: absolute;
+  top: 0.25rem;
+  right: 0.1rem;
+  color: #000;
+  cursor: pointer;
+}
+
+.productCardContainerInfo {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  gap: 0rem;
+}
+
+/* CONTAINER DO CAROUSEL/SLIDER */
+.productCardSliderWrapper {
+  position: relative;
+  width: 100%;
+  height: 150px;
+  background-color: #f7f7f7;
+  border-radius: 0px;
+  overflow: hidden;
+}
+
+/* TRILHO DE IMAGENS QUE DESLIZA */
+.productCardSliderTrack {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 3 / 4;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Ocultar barra de rolagem no slider */
+.productCardSliderTrack::-webkit-scrollbar {
+  display: none;
+}
+.productCardSliderTrack {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* CADA IMAGEM DENTRO DO TRILHO */
+.productCardSlide {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  scroll-snap-align: start;
+  pointer-events: none; /* Garante que o arrastar não bugue com a imagem */
+}
+
+.productCardImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* BOTÕES DE NAVEGAÇÃO DO SLIDER */
+.productCardSliderBtn {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: transparent;
+  color: #000;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0px;
+  font-size: 1.5rem;
+  transition: background 0.2s;
+  outline: none;
+  z-index: 2;
+}
+
+.productCardSliderBtnPrev { left: 0; }
+.productCardSliderBtnNext { right: 0; }
+
+/* TEXTOS E INFORMAÇÕES */
+.productCardName {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  margin: 0;
+  line-height: 1.25;
+  color: #000000;
+  cursor: pointer;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.productCardPriceContainer {
+  display: flex;
+  flex-direction: column;
+}
+
+.productCardListPrice {
+  font-size: 0.75rem;
+  color: #979899;
+  text-decoration: line-through;
+}
+
+.productCardBestPrice {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #000000;
+  margin: 0rem 0px;
+}
+
+/* SELEÇÃO DE VARIANTES / TAMANHOS */
+.productCardSkuContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.productCardSkuLabel {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #72747a;
+}
+
+.productCardSkuList {
+  display: flex;
+  justify-content: center;
+  /*flex-wrap: wrap;*/
+  gap: 0.2rem;
+}
+
+.productCardSkuBtn {
+  border: 1px solid #e3e4e6;
+  background-color: #ffffff;
+  color: #3f3f40;
+  font-size: 0.625rem;
+  font-weight: 500;
+  padding: 0.3125rem 0.625rem;
+  border-radius: 3.125rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  outline: none;
+  width: 100%;
+  min-width: 38px;
+  font-family: 'Montserrat';
+}
+
+.productCardSkuBtn:hover:not(:disabled) {
+  border-color: #979899;
+}
+
+.productCardSkuBtnActive {
+  border-color: #000000;
+  background-color: #000000;
+  color: #ffffff;
+  font-size: 0.625rem;
+  font-weight: 600;
+}
+
+.productCardSkuBtnDisabled {
+  background-color: #f2f4f5;
+  color: #b9bbbe;
+  border-color: #e3e4e6;
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* BOTÃO COMPRAR */
+.productCardBuyBtn {
+  width: 100%;
+  border: none;
+  color: #ffffff;
+  border-radius: 3.125rem;
+  padding: 0.625rem;
+  font-size: 0.625rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  transition: background 0.2s;
+  outline: none;
+  margin-top: 4px;
+  font-family: 'Montserrat';
+}
+
+.productCardBuyBtnActive {
+  background-color: #000000;
+  cursor: pointer;
+}
+
+.productCardBuyBtnActive:hover {
+  background-color: #232324;
+}
+
+.productCardBuyBtnDisabled {
+  background-color: #b9bbbe;
+  cursor: not-allowed;
+}
+
+/* Efeito de bolinhas indicadoras do slider */
+.productCardDotsContainer {
+  position: absolute;
+  bottom: 0.3125rem;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  gap: 0.2rem;
+  z-index: 2;
+}
+
+.productCardDot {
+  width: 0.3125rem;
+  height: 0.3125rem;
+  border-radius: 50%;
+  transition: background 0.2s;
+}
+
+
+@media (max-width: 64rem) {
+  .productCardContainer {
+    flex-direction: row;
+    width: 320px;
+  }
+
+  .productCardSliderWrapper {
+    position: relative;
+    width: 100%;
+    height: 150px;
+    background-color: #f7f7f7;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+@media (max-width: 64rem) {
+  /* Alinhamento base absoluto sem forçar larguras fixas limitantes */
+  .popoverContainer {
+    position: absolute !important;
+    bottom: 40px !important; /* Mantém acima da bolinha sem cobri-la */
+    left: 50% !important;
+    width: max-content !important;
+    z-index: 99999 !important;
+    margin: 0 !important;
+  }
+
+  /* Define o tamanho exato e imutável do card interno no mobile */
+  .productCardContainer {
+    flex-direction: row !important;
+    width: 320px !important; /* Largura ideal para visualização em qualquer smartphone */
+    max-width: calc(100vw - 32px) !important; /* Garante integridade em telas mini */
+    box-sizing: border-box !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  }
+
+  /* Isola o pino para que ele nunca sofra alterações de tamanho ou posição */
+  .pinContainer {
+    display: block !important;
+  }
+}
