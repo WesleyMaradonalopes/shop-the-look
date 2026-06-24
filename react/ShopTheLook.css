@@ -83,16 +83,7 @@
   justify-content: center;
 }
 
-/* Container flutuante do Card do Produto *
-.popoverContainer {
-  position: absolute;
-  bottom: 38px;
-  left: 50%;
-  transform: translateX(-50%);
-  animation: fadeIn 0.2s ease-in-out;
-}
-
-* Container flutuante do Card do Produto no Desktop */
+/* Container flutuante do Card do Produto no Desktop */
 .popoverContainer {
   position: absolute;
   bottom: 42px !important; /* Força a renderização acima da bolinha */
@@ -101,21 +92,6 @@
   animation: fadeIn 0.2s ease-in-out;
   z-index: 99;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 /* ==========================================================================
@@ -374,15 +350,6 @@
     overflow: hidden;
   }
 }
-
-
-
-
-
-
-
-
-
 
 @media (max-width: 64rem) {
   /* Alinhamento base absoluto sem forçar larguras fixas limitantes */
